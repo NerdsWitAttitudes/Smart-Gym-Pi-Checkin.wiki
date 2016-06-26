@@ -37,4 +37,13 @@ sudo apt-get install redis-server
 ```
 
 ## Oauth2
-To make use of the check-in endpoint the client has to authenticate itself to the API. It can do this using the OAuth 2 client credentials grant that is further described in the API documentation. First the client has to request an access token using the client credentials that are specified in the 
+To make use of the check-in endpoint the client has to authenticate itself to the API. It can do this using the OAuth 2 client credentials grant that is further described in the API documentation. First the client has to request an access token using the client credentials that need to be specified in the config file.
+
+```
+[oauth]
+access_token_url =
+client_id =
+client_secret =
+```
+
+When the API returns an access token this token will be used in the Authorization header of every request made to the API. When it expires the client will automatically request a new access token. Keep in mind the client credentials need to belong to a `confidential` client for them to work with the described endpoint.
