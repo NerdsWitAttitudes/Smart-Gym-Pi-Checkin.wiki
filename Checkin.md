@@ -1,5 +1,5 @@
 # Check-in
-This module is responsible from checking users in and out of the system using their Bluetooth devices. The code supports multi threading and will cache checked in devices to prevent them from being mutated again right away. It also uses OAuth 2 to authenticate.
+This module is responsible from checking users in and out of the system using their Bluetooth devices. The code supports multi threading and will cache checked in devices to prevent them from being mutated again right away. It also uses OAuth 2 to authenticate. Of course the machine needs to have Bluetooth support to use this package.
 
 The module requires a config file setup that is described in `settings.ini.dist`. Simply copy it to as `settings.ini` and fill in the missing values.
 
@@ -37,7 +37,7 @@ sudo apt-get install redis-server
 ```
 
 ## Oauth2
-To make use of the check-in endpoint the client has to authenticate itself to the API. It can do this using the OAuth 2 client credentials grant that is further described in the API documentation. First the client has to request an access token using the client credentials that need to be specified in the config file.
+To make use of the check-in endpoint the client has to authenticate itself to the API. It can do this using the OAuth 2 client credentials grant that is further described in the [API documentation](http://docs.smartgym.apiary.io/#reference/devices/checkin-checkout/checkin). First the client has to request an access token using the client credentials that need to be specified in the config file.
 
 ```
 [oauth]
